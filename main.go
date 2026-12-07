@@ -15,7 +15,8 @@ func main() {
 		io.WriteString(w, os.Getenv(responseEnv)+"\n")
 	})
 
-	if err := http.ListenAndServe(":1337", nil); err != nil {
+	port := os.Getenv("PORT")
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
 		log.Fatal(err)
 	}
 }
